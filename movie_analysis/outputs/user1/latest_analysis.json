@@ -1,0 +1,321 @@
+{
+  "analysis_id": "analysis_20260427_005320",
+  "movie_name": "西虹市首富",
+  "timestamp": "20260427_005320",
+  "results": {
+    "wordcloud": "西虹市首富词云.jpg",
+    "city_analysis": "西虹市首富bar_plot.jpg",
+    "gender_pie": "西虹市首富pie.jpg",
+    "score_bar": "西虹市首富bar.jpg",
+    "scatter": "西虹市首富scatter.jpg",
+    "time_stack": "西虹市首富stack.jpg",
+    "sentiment": {
+      "positive": 319,
+      "negative": 55,
+      "neutral": 55,
+      "total": 429,
+      "positive_pct": 74.4,
+      "negative_pct": 12.8,
+      "neutral_pct": 12.8,
+      "pie_chart_filename": "西虹市首富sentiment.jpg",
+      "details": [
+        {
+          "comment": "好看又好笑，赞！",
+          "sentiment": "正向",
+          "score": 0.901
+        },
+        {
+          "comment": "老故事新玩儿法",
+          "sentiment": "正向",
+          "score": 0.815
+        },
+        {
+          "comment": "不错！！！！！",
+          "sentiment": "中性",
+          "score": 0.438
+        },
+        {
+          "comment": "非常好好看看",
+          "sentiment": "中性",
+          "score": 0.568
+        },
+        {
+          "comment": "沈腾还是一如既往的搞笑。",
+          "sentiment": "正向",
+          "score": 0.802
+        },
+        {
+          "comment": "一路笑到最后",
+          "sentiment": "正向",
+          "score": 0.89
+        },
+        {
+          "comment": "很不错的喜剧",
+          "sentiment": "正向",
+          "score": 0.954
+        },
+        {
+          "comment": "奔着9.3分的评价去看的，看完后真的失望。影片延续开心麻花一贯的喜剧带着温情的走线，实在是“审美疲劳...",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "不错，看的人特别高兴，",
+          "sentiment": "正向",
+          "score": 0.93
+        },
+        {
+          "comment": "喜欢沈腾，特别逗",
+          "sentiment": "中性",
+          "score": 0.483
+        },
+        {
+          "comment": "腾叔的搞笑是无底洞",
+          "sentiment": "正向",
+          "score": 0.873
+        },
+        {
+          "comment": "用喜剧的表现形式去展示金钱、梦想、信念、职场……其中的讽刺意味不言而喻.",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "很搞笑的，现实中的人为没钱发愁，电影里确是为花钱发愁！",
+          "sentiment": "正向",
+          "score": 0.892
+        },
+        {
+          "comment": "很好看！也很搞笑！",
+          "sentiment": "正向",
+          "score": 0.833
+        },
+        {
+          "comment": "太搞笑了，喜欢",
+          "sentiment": "中性",
+          "score": 0.426
+        },
+        {
+          "comment": "比较之前麻花作品，这一部好像过于偏搞笑成分，少了点真情实感",
+          "sentiment": "正向",
+          "score": 0.713
+        },
+        {
+          "comment": "很有趣，总体还不错",
+          "sentiment": "正向",
+          "score": 0.994
+        },
+        {
+          "comment": "剧情太夸张，一般。",
+          "sentiment": "负向",
+          "score": 0.388
+        },
+        {
+          "comment": "好看，搞笑……",
+          "sentiment": "正向",
+          "score": 0.697
+        },
+        {
+          "comment": "我觉得很好看",
+          "sentiment": "正向",
+          "score": 0.82
+        },
+        {
+          "comment": "王总，请收下我的膝盖！",
+          "sentiment": "负向",
+          "score": 0.318
+        },
+        {
+          "comment": "卡路里就突然火了",
+          "sentiment": "负向",
+          "score": 0.314
+        },
+        {
+          "comment": "很开心，麻花的电影都不错，值得一看",
+          "sentiment": "正向",
+          "score": 0.997
+        },
+        {
+          "comment": "总体来说不错，挺搞笑的",
+          "sentiment": "正向",
+          "score": 0.985
+        },
+        {
+          "comment": "沈叔叔依旧演技在线，看见他就想笑，其他人没有什么搞笑点",
+          "sentiment": "正向",
+          "score": 0.976
+        },
+        {
+          "comment": "在电影院笑得很开心，满足了我对一部喜剧的幻想。电影的节奏不错，开头高潮结尾的节奏感把握的都很不错，特...",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "好看 开心麻花用心了",
+          "sentiment": "正向",
+          "score": 0.971
+        },
+        {
+          "comment": "喜欢沈腾，支持你",
+          "sentiment": "正向",
+          "score": 0.76
+        },
+        {
+          "comment": "太搞笑了，哈哈哈",
+          "sentiment": "正向",
+          "score": 0.678
+        },
+        {
+          "comment": "这部真的是喜剧！",
+          "sentiment": "正向",
+          "score": 0.831
+        },
+        {
+          "comment": "超级烂的梗  强行搞笑和煽情",
+          "sentiment": "负向",
+          "score": 0.08
+        },
+        {
+          "comment": "超级好看，强烈推荐",
+          "sentiment": "正向",
+          "score": 0.735
+        },
+        {
+          "comment": "还是比较好看的",
+          "sentiment": "正向",
+          "score": 0.75
+        },
+        {
+          "comment": "总觉得女主和这部剧不搭",
+          "sentiment": "正向",
+          "score": 0.994
+        },
+        {
+          "comment": "挺好看的，不错呦",
+          "sentiment": "中性",
+          "score": 0.535
+        },
+        {
+          "comment": "有沈腾马丽必看",
+          "sentiment": "中性",
+          "score": 0.544
+        },
+        {
+          "comment": "爆米花电影，但还是挺好玩的",
+          "sentiment": "正向",
+          "score": 0.969
+        },
+        {
+          "comment": "好看，喜欢，感到快乐",
+          "sentiment": "正向",
+          "score": 0.995
+        },
+        {
+          "comment": "很好看，搞笑",
+          "sentiment": "正向",
+          "score": 0.729
+        },
+        {
+          "comment": "我天，太爱这部了，不开心就看看，心情好很多",
+          "sentiment": "正向",
+          "score": 0.764
+        },
+        {
+          "comment": "只为你，看你一眼",
+          "sentiment": "负向",
+          "score": 0.304
+        },
+        {
+          "comment": "笑死人不偿命",
+          "sentiment": "中性",
+          "score": 0.424
+        },
+        {
+          "comment": "太搞笑了吧，我也想这么有钱！",
+          "sentiment": "负向",
+          "score": 0.127
+        },
+        {
+          "comment": "好看，差点给我笑晕了",
+          "sentiment": "负向",
+          "score": 0.061
+        },
+        {
+          "comment": "还行，可以消遣看下",
+          "sentiment": "正向",
+          "score": 0.601
+        },
+        {
+          "comment": "全程笑点，很好看",
+          "sentiment": "正向",
+          "score": 0.751
+        },
+        {
+          "comment": "很搞笑 喜欢沈腾",
+          "sentiment": "正向",
+          "score": 0.696
+        },
+        {
+          "comment": "太搞笑了吧哈哈哈哈",
+          "sentiment": "正向",
+          "score": 0.678
+        },
+        {
+          "comment": "还可以，只是电影院有点简陋。",
+          "sentiment": "负向",
+          "score": 0.157
+        },
+        {
+          "comment": "个人感觉还不错",
+          "sentiment": "正向",
+          "score": 0.908
+        }
+      ]
+    }
+  },
+  "summary": {
+    "movie_name": "西虹市首富",
+    "total_comments": 429,
+    "unique_users": 429,
+    "score_stats": {
+      "mean": 4.57,
+      "median": 5.0,
+      "max": 5.0,
+      "min": 0.0
+    },
+    "gender_stats": {
+      "男": 995,
+      "女": 966
+    },
+    "top_cities": [
+      {
+        "city": "北京",
+        "count": 17,
+        "avg_score": 4.53
+      },
+      {
+        "city": "成都",
+        "count": 15,
+        "avg_score": 4.77
+      },
+      {
+        "city": "深圳",
+        "count": 12,
+        "avg_score": 4.58
+      },
+      {
+        "city": "武汉",
+        "count": 11,
+        "avg_score": 4.86
+      },
+      {
+        "city": "沈阳",
+        "count": 10,
+        "avg_score": 4.75
+      }
+    ],
+    "time_stats": {
+      "peak_hour": 11,
+      "peak_count": 36
+    }
+  }
+}

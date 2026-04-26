@@ -1,0 +1,321 @@
+{
+  "analysis_id": "analysis_20260427_005258",
+  "movie_name": "哪吒之魔童降世",
+  "timestamp": "20260427_005258",
+  "results": {
+    "wordcloud": "哪吒之魔童降世词云.jpg",
+    "city_analysis": "哪吒之魔童降世bar_plot.jpg",
+    "gender_pie": "哪吒之魔童降世pie.jpg",
+    "score_bar": "哪吒之魔童降世bar.jpg",
+    "scatter": "哪吒之魔童降世scatter.jpg",
+    "time_stack": "哪吒之魔童降世stack.jpg",
+    "sentiment": {
+      "positive": 475,
+      "negative": 36,
+      "neutral": 51,
+      "total": 562,
+      "positive_pct": 84.5,
+      "negative_pct": 6.4,
+      "neutral_pct": 9.1,
+      "pie_chart_filename": "哪吒之魔童降世sentiment.jpg",
+      "details": [
+        {
+          "comment": "我的天啊啊啊啊，我爱死了，磕爆敖丙哪吒这对cp啊啊啊啊啊",
+          "sentiment": "正向",
+          "score": 0.971
+        },
+        {
+          "comment": "特别感人的一部电影，很接近我们现实生活，如果命运对你不公平，那就跟命运抗争到底，我命由我不由天，\n\n...",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "上映前就想看的不得了奈何有事在国外然后上映期间火的不要不要的一回国就来看了看的时候突然有点担心是吹过...",
+          "sentiment": "正向",
+          "score": 0.999
+        },
+        {
+          "comment": "好看的 宝宝很喜欢",
+          "sentiment": "正向",
+          "score": 0.961
+        },
+        {
+          "comment": "特好看，媳妇都感动哭啦",
+          "sentiment": "正向",
+          "score": 0.896
+        },
+        {
+          "comment": "很不错，老少皆宜的动画片",
+          "sentiment": "正向",
+          "score": 0.942
+        },
+        {
+          "comment": "好看好看，不看就可惜了哦\n",
+          "sentiment": "正向",
+          "score": 0.821
+        },
+        {
+          "comment": "必须好看，真是又哭又笑",
+          "sentiment": "正向",
+          "score": 0.935
+        },
+        {
+          "comment": "很好诶，非常好",
+          "sentiment": "正向",
+          "score": 0.732
+        },
+        {
+          "comment": "我命由我不由天，是魔是仙，我自己说了算！",
+          "sentiment": "正向",
+          "score": 0.788
+        },
+        {
+          "comment": "还不错，小孩子很喜欢看，看了说很搞笑",
+          "sentiment": "正向",
+          "score": 0.971
+        },
+        {
+          "comment": "语无伦次的好看",
+          "sentiment": "负向",
+          "score": 0.278
+        },
+        {
+          "comment": "非常棒，有笑也有思考",
+          "sentiment": "正向",
+          "score": 0.995
+        },
+        {
+          "comment": "我很少看电影，这次是少有的主动想去看，我感觉剧情包含了各种情绪，深深吸引我认真的观看",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "好看，感人，很有教育意义",
+          "sentiment": "正向",
+          "score": 0.997
+        },
+        {
+          "comment": "非常好看(｡･ω･｡)ﾉ♡不一样的国漫，请收下我的膝盖",
+          "sentiment": "负向",
+          "score": 0.084
+        },
+        {
+          "comment": "很好看，节奏把握的也好，该搞笑的时候笑死人，煽情的时候又可以让人泪奔T﹏T，支持！",
+          "sentiment": "正向",
+          "score": 0.979
+        },
+        {
+          "comment": "如何快休息那没事了上课",
+          "sentiment": "正向",
+          "score": 0.915
+        },
+        {
+          "comment": "颠覆了以往对哪吒的印象，又把亲情友情演绎的淋漓尽致。",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "大圣 欠你的票 我还给小哪吒了",
+          "sentiment": "正向",
+          "score": 0.665
+        },
+        {
+          "comment": "给国产电影点赞！",
+          "sentiment": "正向",
+          "score": 0.972
+        },
+        {
+          "comment": "\n完美的结局，",
+          "sentiment": "正向",
+          "score": 0.995
+        },
+        {
+          "comment": "非常好看，搞笑的同时也教育孩子要正直，勇于面对困难",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "影片好看，电影院的椅子一直晃，伪4d，根本不是跟着场景晃动，特别差的观影体验，",
+          "sentiment": "中性",
+          "score": 0.447
+        },
+        {
+          "comment": "太好看了吧！细节好评！我民由我不由天！",
+          "sentiment": "正向",
+          "score": 0.931
+        },
+        {
+          "comment": "期待后续~~~",
+          "sentiment": "正向",
+          "score": 0.812
+        },
+        {
+          "comment": "李靖不容易，和现实中父母一样样，懂得感恩",
+          "sentiment": "正向",
+          "score": 0.971
+        },
+        {
+          "comment": "值得一看的影片",
+          "sentiment": "正向",
+          "score": 0.748
+        },
+        {
+          "comment": "好看！敖丙好帅哪吒好帅",
+          "sentiment": "正向",
+          "score": 0.999
+        },
+        {
+          "comment": "我觉得很不错，支持国漫",
+          "sentiment": "正向",
+          "score": 0.952
+        },
+        {
+          "comment": "很感人 敖丙小哥哥太温柔啦啦啦啦 \n影院环境 音效都很棒 大家可以带上父母一起 \n哪吒和父母的那种亲...",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "笑着，含着泪，再偷偷抹去！再笑着，看完！大赞！！",
+          "sentiment": "正向",
+          "score": 0.999
+        },
+        {
+          "comment": "好看，挺走心的",
+          "sentiment": "正向",
+          "score": 0.849
+        },
+        {
+          "comment": "电影很精彩，值，影院很OK",
+          "sentiment": "正向",
+          "score": 0.957
+        },
+        {
+          "comment": "国漫巅峰之作",
+          "sentiment": "正向",
+          "score": 0.682
+        },
+        {
+          "comment": "情感描写特别细，感染力很强，给人的观赏感不错，特效方面做的格外好，是国漫的良心之作",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "看哭了两次，泪点中包含了笑点，笑点中包含了泪点 ",
+          "sentiment": "正向",
+          "score": 0.993
+        },
+        {
+          "comment": "有童趣，有感动，看得我又哭又笑，很不错的电影！",
+          "sentiment": "正向",
+          "score": 1.0
+        },
+        {
+          "comment": "非常好     期待下一部",
+          "sentiment": "正向",
+          "score": 0.838
+        },
+        {
+          "comment": "超级好看，必须推荐☺️",
+          "sentiment": "正向",
+          "score": 0.714
+        },
+        {
+          "comment": "好看得不得了",
+          "sentiment": "正向",
+          "score": 0.71
+        },
+        {
+          "comment": "其实也没什么看点，就有几场泪点",
+          "sentiment": "中性",
+          "score": 0.549
+        },
+        {
+          "comment": "完美啊这个电影简直",
+          "sentiment": "正向",
+          "score": 0.78
+        },
+        {
+          "comment": "非常好看，儿子看的非常开心",
+          "sentiment": "正向",
+          "score": 0.945
+        },
+        {
+          "comment": "棒极了，刷新国产动画的新高度",
+          "sentiment": "正向",
+          "score": 0.734
+        },
+        {
+          "comment": "好看震撼人心，加油",
+          "sentiment": "正向",
+          "score": 0.95
+        },
+        {
+          "comment": "最后感动了😬",
+          "sentiment": "正向",
+          "score": 0.873
+        },
+        {
+          "comment": "国漫崛起！！",
+          "sentiment": "中性",
+          "score": 0.559
+        },
+        {
+          "comment": "非常非常好看",
+          "sentiment": "正向",
+          "score": 0.711
+        },
+        {
+          "comment": "前面没意思，后面还行",
+          "sentiment": "负向",
+          "score": 0.197
+        }
+      ]
+    }
+  },
+  "summary": {
+    "movie_name": "哪吒之魔童降世",
+    "total_comments": 562,
+    "unique_users": 542,
+    "score_stats": {
+      "mean": 4.84,
+      "median": 5.0,
+      "max": 5.0,
+      "min": 0.5
+    },
+    "gender_stats": {
+      "男": 1239,
+      "女": 1478
+    },
+    "top_cities": [
+      {
+        "city": "北京",
+        "count": 33,
+        "avg_score": 4.89
+      },
+      {
+        "city": "上海",
+        "count": 16,
+        "avg_score": 4.78
+      },
+      {
+        "city": "深圳",
+        "count": 13,
+        "avg_score": 4.81
+      },
+      {
+        "city": "大连",
+        "count": 13,
+        "avg_score": 4.65
+      },
+      {
+        "city": "长春",
+        "count": 13,
+        "avg_score": 4.96
+      }
+    ],
+    "time_stats": {
+      "peak_hour": 14,
+      "peak_count": 451
+    }
+  }
+}
