@@ -68,7 +68,7 @@
             <h4 class="chart-title">☁️ 评论词云</h4>
             {% if results.wordcloud %}
             <div class="text-center">
-                <img src="/image/{{ results.wordcloud.split('\\')[-1] }}"
+                <img src="/image/{{ results.wordcloud }}"
                      alt="词云" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -82,7 +82,7 @@
             <h4 class="chart-title">🌆 TOP10城市评论数量与平均评分</h4>
             {% if results.city_analysis %}
             <div class="text-center">
-                <img src="/image/{{ results.city_analysis.split('\\')[-1] }}"
+                <img src="/image/{{ results.city_analysis }}"
                      alt="城市分析" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -124,7 +124,7 @@
             <h4 class="chart-title">👤 性别评分占比</h4>
             {% if results.gender_pie %}
             <div class="text-center">
-                <img src="/image/{{ results.gender_pie.split('\\')[-1] }}"
+                <img src="/image/{{ results.gender_pie }}"
                      alt="性别分析" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -153,7 +153,7 @@
             <h4 class="chart-title">⭐ 评分统计分布</h4>
             {% if results.score_bar %}
             <div class="text-center">
-                <img src="/image/{{ results.score_bar.split('\\')[-1] }}"
+                <img src="/image/{{ results.score_bar }}"
                      alt="评分统计" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -199,7 +199,7 @@
             <h4 class="chart-title">🔵 城市评论数量与评分关系（气泡图）</h4>
             {% if results.scatter %}
             <div class="text-center">
-                <img src="/image/{{ results.scatter.split('\\')[-1] }}"
+                <img src="/image/{{ results.scatter }}"
                      alt="气泡图" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -216,7 +216,7 @@
             <h4 class="chart-title">📈 评论数量与时间的关系</h4>
             {% if results.time_stack %}
             <div class="text-center">
-                <img src="/image/{{ results.time_stack.split('\\')[-1] }}"
+                <img src="/image/{{ results.time_stack }}"
                      alt="时间分布" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
             </div>
             {% else %}
@@ -258,7 +258,7 @@
             <div class="row mb-4">
                 <div class="col-md-6">
                     <div class="text-center">
-                        <img src="/image/{{ results.sentiment.pie_chart.split('\\')[-1] }}"
+                        <img src="/image/{{ results.sentiment.pie_chart_filename }}"
                              alt="情感分析饼图" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
                     </div>
                 </div>

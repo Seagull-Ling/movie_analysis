@@ -1,6 +1,7 @@
 import os
 import sys
 import re
+import json
 from fastapi import FastAPI, Request, UploadFile, File, Form, HTTPException, Depends, status
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -90,22 +91,91 @@ def get_current_user(request: Request):
 def require_login(request: Request):
     user = get_current_user(request)
     if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_302_FOUND,
-            detail="Please login",
-            headers={"Location": "/login"}
-        )
+        response = RedirectResponse(url="/login", status_code=302)
+        return response
     return user
 
 
 def require_admin(request: Request):
-    user = require_login(request)
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
     if user.get("role") != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Access denied"
         )
     return user
+
+
+def get_user_output_dir(username: str) -> str:
+    return os.path.join(OUTPUT_DIR, username)
+
+
+def save_analysis_results(username: str, results: dict, summary: dict, movie_name: str) -> str:
+    user_dir = get_user_output_dir(username)
+    os.makedirs(user_dir, exist_ok=True)
+    
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    analysis_id = f"analysis_{timestamp}"
+    
+    results_simple = {}
+    for key, value in results.items():
+        if key == 'sentiment':
+            sentiment_simple = {
+                'positive': value.get('positive', 0),
+                'negative': value.get('negative', 0),
+                'neutral': value.get('neutral', 0),
+                'total': value.get('total', 0),
+                'positive_pct': value.get('positive_pct', 0),
+                'negative_pct': value.get('negative_pct', 0),
+                'neutral_pct': value.get('neutral_pct', 0),
+                'pie_chart_filename': os.path.basename(value.get('pie_chart', '')) if value.get('pie_chart') else '',
+                'details': value.get('details', [])[:50]
+            }
+            results_simple[key] = sentiment_simple
+        elif isinstance(value, str) and (value.endswith('.jpg') or value.endswith('.png')):
+            results_simple[key] = os.path.basename(value)
+        else:
+            results_simple[key] = value
+    
+    data_to_save = {
+        'analysis_id': analysis_id,
+        'movie_name': movie_name,
+        'timestamp': timestamp,
+        'results': results_simple,
+        'summary': summary
+    }
+    
+    json_file = os.path.join(user_dir, f"{analysis_id}.json")
+    with open(json_file, 'w', encoding='utf-8') as f:
+        json.dump(data_to_save, f, ensure_ascii=False, indent=2)
+    
+    latest_file = os.path.join(user_dir, "latest_analysis.json")
+    with open(latest_file, 'w', encoding='utf-8') as f:
+        json.dump(data_to_save, f, ensure_ascii=False, indent=2)
+    
+    return analysis_id
+
+
+def load_latest_analysis(username: str) -> dict:
+    user_dir = get_user_output_dir(username)
+    latest_file = os.path.join(user_dir, "latest_analysis.json")
+    
+    if not os.path.exists(latest_file):
+        return None
+    
+    try:
+        with open(latest_file, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except:
+        return None
+
+
+def has_analysis(username: str) -> bool:
+    user_dir = get_user_output_dir(username)
+    latest_file = os.path.join(user_dir, "latest_analysis.json")
+    return os.path.exists(latest_file)
 
 
 init_users_file()
@@ -115,10 +185,10 @@ init_users_file()
 async def index(request: Request):
     user = get_current_user(request)
     if user is None:
-        return RedirectResponse(url="/login")
-    if user["role"] == "admin":
-        return RedirectResponse(url="/admin")
-    return RedirectResponse(url="/dashboard")
+        return RedirectResponse(url="/login", status_code=302)
+    if user.get("role") == "admin":
+        return RedirectResponse(url="/admin", status_code=302)
+    return RedirectResponse(url="/dashboard", status_code=302)
 
 
 @app.get("/login", response_class=HTMLResponse)
@@ -126,7 +196,7 @@ async def login_page(request: Request):
     return templates.TemplateResponse("login.html", {"request": request, "error": None})
 
 
-@app.post("/login")
+@app.post("/login", response_class=HTMLResponse)
 async def login(request: Request, username: str = Form(...), password: str = Form(...)):
     users = get_users()
     user = users[users["username"] == username]
@@ -139,7 +209,10 @@ async def login(request: Request, username: str = Form(...), password: str = For
         return templates.TemplateResponse("login.html", {"request": request, "error": "密码错误"})
 
     request.session["username"] = username
-    return RedirectResponse(url="/", status_code=302)
+    
+    if user.iloc[0]["role"] == "admin":
+        return RedirectResponse(url="/admin", status_code=302)
+    return RedirectResponse(url="/dashboard", status_code=302)
 
 
 @app.get("/register", response_class=HTMLResponse)
@@ -147,7 +220,7 @@ async def register_page(request: Request):
     return templates.TemplateResponse("register.html", {"request": request, "error": None})
 
 
-@app.post("/register")
+@app.post("/register", response_class=HTMLResponse)
 async def register(request: Request, username: str = Form(...), password: str = Form(...),
                    confirm_password: str = Form(...)):
     if password != confirm_password:
@@ -177,28 +250,48 @@ async def register(request: Request, username: str = Form(...), password: str = 
 @app.get("/logout")
 async def logout(request: Request):
     request.session.clear()
-    return RedirectResponse(url="/login")
+    return RedirectResponse(url="/login", status_code=302)
 
 
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request):
-    user = require_login(request)
-    if user["role"] == "admin":
-        return RedirectResponse(url="/admin")
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
+    if user.get("role") == "admin":
+        return RedirectResponse(url="/admin", status_code=302)
+    
+    username = user["username"]
+    has_completed_analysis = has_analysis(username)
+    
+    movie_name = None
+    if has_completed_analysis:
+        analysis_data = load_latest_analysis(username)
+        if analysis_data:
+            movie_name = analysis_data.get("movie_name")
+    
     return templates.TemplateResponse("dashboard.html", {
         "request": request,
         "user": user,
-        "analysis_complete": request.session.get("analysis_complete", False),
-        "movie_name": request.session.get("movie_name")
+        "analysis_complete": has_completed_analysis,
+        "movie_name": movie_name
     })
 
 
 @app.post("/upload")
 async def upload_file(request: Request, file: UploadFile = File(...)):
-    user = require_login(request)
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
 
     if not file.filename.endswith(('.xlsx', '.xls')):
-        return JSONResponse(status_code=400, content={"error": "只支持 Excel 文件 (.xlsx, .xls)"})
+        return templates.TemplateResponse("dashboard.html", {
+            "request": request,
+            "user": user,
+            "analysis_complete": has_analysis(user["username"]),
+            "movie_name": None,
+            "error": "只支持 Excel 文件 (.xlsx, .xls)"
+        })
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     file_ext = os.path.splitext(file.filename)[1]
@@ -224,47 +317,86 @@ async def upload_file(request: Request, file: UploadFile = File(...)):
 
 @app.post("/analyze")
 async def analyze(request: Request):
-    user = require_login(request)
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
 
     uploaded_file = request.session.get("uploaded_file")
     if not uploaded_file:
-        return JSONResponse(status_code=400, content={"error": "请先上传数据文件"})
+        return templates.TemplateResponse("dashboard.html", {
+            "request": request,
+            "user": user,
+            "analysis_complete": has_analysis(user["username"]),
+            "movie_name": request.session.get("movie_name"),
+            "error": "请先上传数据文件"
+        })
 
     file_path = os.path.join(UPLOAD_DIR, uploaded_file)
     if not os.path.exists(file_path):
-        return JSONResponse(status_code=400, content={"error": "文件不存在，请重新上传"})
+        return templates.TemplateResponse("dashboard.html", {
+            "request": request,
+            "user": user,
+            "analysis_complete": has_analysis(user["username"]),
+            "movie_name": None,
+            "error": "文件不存在，请重新上传"
+        })
 
     movie_name = request.session.get("movie_name", "未知电影")
+    username = user["username"]
 
-    user_output_dir = os.path.join(OUTPUT_DIR, user["username"])
+    user_output_dir = get_user_output_dir(username)
     os.makedirs(user_output_dir, exist_ok=True)
 
     try:
+        print(f"开始处理: {file_path}")
         df_clean = preprocess_data(file_path, movie_name)
+        print(f"数据清洗完成，共 {len(df_clean)} 条记录")
+        
         df_result = analyze_data(df_clean)
+        print("数据分析完成")
+        
         results = generate_all_results(df_clean, df_result, movie_name, user_output_dir, CHB_DIR)
+        print("结果生成完成")
+        
         summary = get_analysis_summary(df_result, df_clean, movie_name)
-
-        request.session["analysis_complete"] = True
-        request.session["results"] = results
-        request.session["summary"] = summary
-
+        print("摘要生成完成")
+        
+        save_analysis_results(username, results, summary, movie_name)
+        print("结果已保存到文件")
+        
         return RedirectResponse(url="/results", status_code=302)
 
     except Exception as e:
-        return JSONResponse(status_code=500, content={"error": f"分析过程出错: {str(e)}"})
+        import traceback
+        print(f"分析错误: {str(e)}")
+        traceback.print_exc()
+        return templates.TemplateResponse("dashboard.html", {
+            "request": request,
+            "user": user,
+            "analysis_complete": has_analysis(username),
+            "movie_name": movie_name,
+            "error": f"分析过程出错: {str(e)}"
+        })
 
 
 @app.get("/results", response_class=HTMLResponse)
 async def results(request: Request):
-    user = require_login(request)
-
-    if not request.session.get("analysis_complete"):
-        return RedirectResponse(url="/dashboard")
-
-    results = request.session.get("results", {})
-    summary = request.session.get("summary", {})
-
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
+    
+    username = user["username"]
+    
+    if not has_analysis(username):
+        return RedirectResponse(url="/dashboard", status_code=302)
+    
+    analysis_data = load_latest_analysis(username)
+    if analysis_data is None:
+        return RedirectResponse(url="/dashboard", status_code=302)
+    
+    results = analysis_data.get("results", {})
+    summary = analysis_data.get("summary", {})
+    
     return templates.TemplateResponse("results.html", {
         "request": request,
         "user": user,
@@ -275,19 +407,28 @@ async def results(request: Request):
 
 @app.get("/image/{filename}")
 async def get_image(request: Request, filename: str):
-    user = require_login(request)
-    user_output_dir = os.path.join(OUTPUT_DIR, user["username"])
+    user = get_current_user(request)
+    if user is None:
+        raise HTTPException(status_code=401, detail="未登录")
+    
+    username = user["username"]
+    user_output_dir = get_user_output_dir(username)
     file_path = os.path.join(user_output_dir, filename)
 
     if os.path.exists(file_path):
         return FileResponse(file_path)
     else:
-        return FileResponse(os.path.join(OUTPUT_DIR, filename))
+        raise HTTPException(status_code=404, detail="图片不存在")
 
 
 @app.get("/admin", response_class=HTMLResponse)
 async def admin_dashboard(request: Request):
-    user = require_admin(request)
+    user = get_current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login", status_code=302)
+    if user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="无权限访问")
+    
     users = get_users()
     users_list = users.to_dict('records')
 
@@ -301,7 +442,9 @@ async def admin_dashboard(request: Request):
 @app.post("/admin/add_user")
 async def admin_add_user(request: Request, username: str = Form(...), password: str = Form(...),
                          role: str = Form(...)):
-    user = require_admin(request)
+    user = get_current_user(request)
+    if user is None or user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="无权限")
 
     users = get_users()
     if not users[users["username"] == username].empty:
@@ -322,7 +465,9 @@ async def admin_add_user(request: Request, username: str = Form(...), password: 
 
 @app.post("/admin/delete_user/{username}")
 async def admin_delete_user(request: Request, username: str):
-    user = require_admin(request)
+    user = get_current_user(request)
+    if user is None or user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="无权限")
 
     if username == user["username"]:
         return JSONResponse(status_code=400, content={"error": "不能删除自己的账号"})
@@ -336,7 +481,9 @@ async def admin_delete_user(request: Request, username: str):
 
 @app.post("/admin/reset_password/{username}")
 async def admin_reset_password(request: Request, username: str, new_password: str = Form(...)):
-    user = require_admin(request)
+    user = get_current_user(request)
+    if user is None or user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="无权限")
 
     users = get_users()
     user_idx = users[users["username"] == username].index
@@ -351,7 +498,9 @@ async def admin_reset_password(request: Request, username: str, new_password: st
 
 @app.post("/admin/update_role/{username}")
 async def admin_update_role(request: Request, username: str, role: str = Form(...)):
-    user = require_admin(request)
+    user = get_current_user(request)
+    if user is None or user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="无权限")
 
     if username == user["username"]:
         return JSONResponse(status_code=400, content={"error": "不能修改自己的角色"})
