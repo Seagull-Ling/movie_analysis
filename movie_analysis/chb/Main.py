@@ -1,4 +1,8 @@
 import sys
+import os
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
 from PyQt5.QtWidgets import QApplication, QMainWindow
 
 from main_view import Ui_MainWindow
