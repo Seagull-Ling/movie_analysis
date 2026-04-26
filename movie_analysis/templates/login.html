@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}登录 - 电影评论分析系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="glass-card p-5">
+            <div class="text-center mb-4">
+                <h2 style="color: #667eea; font-weight: bold;">🎬 登录</h2>
+                <p class="text-muted">欢迎回到电影评论分析系统</p>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            <form action="/login" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">用户名</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                           placeholder="请输入用户名" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">密码</label>
+                    <input type="password" class="form-control" id="password" name="password"
+                           placeholder="请输入密码" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-gradient btn-lg">
+                        登录
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">还没有账号？<a href="/register" style="color: #667eea;">立即注册</a></p>
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                <small class="text-muted">
+                    <strong>测试账号：</strong><br>
+                    管理员: admin / admin123<br>
+                    普通用户: user1 / 123456
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
