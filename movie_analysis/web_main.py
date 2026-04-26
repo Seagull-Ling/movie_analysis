@@ -264,8 +264,9 @@ async def dashboard(request: Request):
     username = user["username"]
     has_completed_analysis = has_analysis(username)
     
-    movie_name = None
-    if has_completed_analysis:
+    movie_name = request.session.get("movie_name")
+    
+    if not movie_name and has_completed_analysis:
         analysis_data = load_latest_analysis(username)
         if analysis_data:
             movie_name = analysis_data.get("movie_name")
