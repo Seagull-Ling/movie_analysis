@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}数据分析 - 电影评论分析系统{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🎬 电影评论数据分析</h1>
+    <p>上传您的电影评论数据文件，开始进行多维度分析</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="main-content">
+            <h3 class="mb-4" style="color: #667eea;">📁 上传数据文件</h3>
+
+            <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                <div class="upload-area mb-4" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📤</div>
+                    <h4 style="color: #667eea;">点击上传 Excel 文件</h4>
+                    <p class="text-muted">支持 .xlsx 和 .xls 格式</p>
+                    <input type="file" id="fileInput" name="file" accept=".xlsx,.xls" style="display: none;">
+                </div>
+
+                <div id="fileInfo" class="alert alert-info" style="display: none;">
+                    <strong>已选择文件：</strong> <span id="selectedFileName"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-gradient btn-lg" id="uploadBtn">
+                        上传文件
+                    </button>
+                </div>
+            </form>
+
+            {% if movie_name %}
+            <hr class="my-4">
+
+            <div class="alert-gradient p-4 mb-4">
+                <h5 class="mb-2">✅ 已上传：{{ movie_name }}</h5>
+                <p class="mb-0">点击下方按钮开始数据分析，分析过程可能需要一些时间...</p>
+            </div>
+
+            <form action="/analyze" method="post" id="analyzeForm">
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-blue btn-lg" id="analyzeBtn">
+                        📊 开始数据分析
+                    </button>
+                </div>
+            </form>
+            {% endif %}
+
+            {% if analysis_complete %}
+            <hr class="my-4">
+
+            <div class="alert alert-success p-4">
+                <h5 class="mb-2">🎉 数据分析完成！</h5>
+                <p class="mb-0">点击下方按钮查看详细的分析结果和可视化图表</p>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a href="/results" class="btn btn-gradient btn-lg">
+                    📈 查看分析结果
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="sidebar">
+            <h5 class="mb-3" style="color: #667eea;">📋 分析功能说明</h5>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">☁️</span>
+                    <strong>词云分析</strong>
+                </div>
+                <p class="text-muted small mb-0">生成评论关键词词云图，直观展示热门词汇</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">🌆</span>
+                    <strong>城市分析</strong>
+                </div>
+                <p class="text-muted small mb-0">统计各城市评论数量与平均评分对比</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">👤</span>
+                    <strong>性别分析</strong>
+                </div>
+                <p class="text-muted small mb-0">分析不同性别用户的评分占比</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">⭐</span>
+                    <strong>评分统计</strong>
+                </div>
+                <p class="text-muted small mb-0">统计各星级评分的用户数量分布</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">🔵</span>
+                    <strong>气泡图分析</strong>
+                </div>
+                <p class="text-muted small mb-0">展示城市评论数量与评分的关系</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">📈</span>
+                    <strong>时间分布</strong>
+                </div>
+                <p class="text-muted small mb-0">展示评论数量在一天中的时间分布</p>
+            </div>
+
+            <div>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="me-2" style="font-size: 1.5rem;">💬</span>
+                    <strong>情感分析</strong>
+                </div>
+                <p class="text-muted small mb-0">分析评论情感倾向（正向/负向/中性）</p>
+            </div>
+        </div>
+
+        <div class="sidebar mt-4">
+            <h5 class="mb-3" style="color: #667eea;">💡 使用提示</h5>
+            <ul class="text-muted small mb-0" style="padding-left: 20px;">
+                <li class="mb-2">数据文件需包含以下字段：nick, gender, score, cityName, time, content</li>
+                <li class="mb-2">支持从猫眼电影爬取的评论数据格式</li>
+                <li class="mb-2">分析时间取决于数据量大小，请耐心等待</li>
+                <li>如有问题请联系管理员</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name;
+        if (fileName) {
+            document.getElementById('selectedFileName').textContent = fileName;
+            document.getElementById('fileInfo').style.display = 'block';
+        }
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', function() {
+        document.getElementById('uploadBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>上传中...';
+        document.getElementById('uploadBtn').disabled = true;
+    });
+
+    document.getElementById('analyzeForm')?.addEventListener('submit', function() {
+        document.getElementById('analyzeBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>分析中，请稍候...';
+        document.getElementById('analyzeBtn').disabled = true;
+    });
+</script>
+{% endblock %}

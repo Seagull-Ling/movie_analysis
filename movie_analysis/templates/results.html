@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}分析结果 - 电影评论分析系统{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 分析结果</h1>
+    <p>电影: {{ summary.movie_name if summary else '未知' }}</p>
+</div>
+
+{% if summary %}
+<div class="row mb-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card text-center">
+            <div class="stat-number">{{ summary.total_comments }}</div>
+            <div class="stat-label">总评论数</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card text-center">
+            <div class="stat-number">{{ summary.unique_users }}</div>
+            <div class="stat-label">独立用户数</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card text-center">
+            <div class="stat-number">{{ summary.score_stats.mean }}</div>
+            <div class="stat-label">平均评分</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card text-center">
+            <div class="stat-number">{{ summary.time_stats.peak_hour }}点</div>
+            <div class="stat-label">评论高峰时段</div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<ul class="nav nav-tabs mb-0" id="resultTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="wordcloud-tab" data-bs-toggle="tab" data-bs-target="#wordcloud"
+                type="button">☁️ 词云</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="city-tab" data-bs-toggle="tab" data-bs-target="#city" type="button">🌆 城市分析</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="gender-tab" data-bs-toggle="tab" data-bs-target="#gender" type="button">👤 性别分析</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="score-tab" data-bs-toggle="tab" data-bs-target="#score" type="button">⭐ 评分统计</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="scatter-tab" data-bs-toggle="tab" data-bs-target="#scatter" type="button">🔵 气泡图</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="time-tab" data-bs-toggle="tab" data-bs-target="#time" type="button">📈 时间分布</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sentiment-tab" data-bs-toggle="tab" data-bs-target="#sentiment" type="button">💬 情感分析</button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="wordcloud" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">☁️ 评论词云</h4>
+            {% if results.wordcloud %}
+            <div class="text-center">
+                <img src="/image/{{ results.wordcloud }}"
+                     alt="词云" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无词云数据</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="city" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">🌆 TOP10城市评论数量与平均评分</h4>
+            {% if results.city_analysis %}
+            <div class="text-center">
+                <img src="/image/{{ results.city_analysis }}"
+                     alt="城市分析" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无城市分析数据</p>
+            {% endif %}
+
+            {% if summary and summary.top_cities %}
+            <div class="mt-4">
+                <h5 class="mb-3" style="color: #667eea;">📋 热门城市详情</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>排名</th>
+                                <th>城市</th>
+                                <th>评论数量</th>
+                                <th>平均评分</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for city in summary.top_cities %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ city.city }}</td>
+                                <td>{{ city.count }}</td>
+                                <td>{{ city.avg_score }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="gender" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">👤 性别评分占比</h4>
+            {% if results.gender_pie %}
+            <div class="text-center">
+                <img src="/image/{{ results.gender_pie }}"
+                     alt="性别分析" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无性别分析数据</p>
+            {% endif %}
+
+            {% if summary and summary.gender_stats %}
+            <div class="mt-4">
+                <h5 class="mb-3" style="color: #667eea;">📊 性别统计详情</h5>
+                <div class="row">
+                    {% for gender, count in summary.gender_stats.items() %}
+                    <div class="col-md-6">
+                        <div class="alert-gradient p-3">
+                            <strong>{{ gender }}性用户</strong>: {{ count }} 人
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="score" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">⭐ 评分统计分布</h4>
+            {% if results.score_bar %}
+            <div class="text-center">
+                <img src="/image/{{ results.score_bar }}"
+                     alt="评分统计" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无评分统计数据</p>
+            {% endif %}
+
+            {% if summary and summary.score_stats %}
+            <div class="mt-4">
+                <h5 class="mb-3" style="color: #667eea;">📋 评分统计详情</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card text-center">
+                            <div class="h4 mb-0">{{ summary.score_stats.mean }}</div>
+                            <small class="text-muted">平均分</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card text-center">
+                            <div class="h4 mb-0">{{ summary.score_stats.median }}</div>
+                            <small class="text-muted">中位数</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card text-center">
+                            <div class="h4 mb-0">{{ summary.score_stats.max }}</div>
+                            <small class="text-muted">最高分</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card text-center">
+                            <div class="h4 mb-0">{{ summary.score_stats.min }}</div>
+                            <small class="text-muted">最低分</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="scatter" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">🔵 城市评论数量与评分关系（气泡图）</h4>
+            {% if results.scatter %}
+            <div class="text-center">
+                <img src="/image/{{ results.scatter }}"
+                     alt="气泡图" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无气泡图数据</p>
+            {% endif %}
+            <div class="mt-3 text-muted small">
+                <strong>说明：</strong>气泡大小和颜色表示评分高低，X轴为评论数量，Y轴为平均评分
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="time" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">📈 评论数量与时间的关系</h4>
+            {% if results.time_stack %}
+            <div class="text-center">
+                <img src="/image/{{ results.time_stack }}"
+                     alt="时间分布" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-5">暂无时间分布数据</p>
+            {% endif %}
+            <div class="mt-3 text-muted small">
+                <strong>说明：</strong>展示一天中各时段的评论数量分布情况，高峰时段为
+                {{ summary.time_stats.peak_hour if summary and summary.time_stats else '未知' }}点
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="sentiment" role="tabpanel">
+        <div class="chart-container">
+            <h4 class="chart-title">💬 评论情感倾向分析</h4>
+
+            {% if results.sentiment %}
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card text-center">
+                        <div class="stat-number sentiment-positive">{{ results.sentiment.positive_pct }}%</div>
+                        <div class="stat-label">正向情感</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card text-center">
+                        <div class="stat-number sentiment-negative">{{ results.sentiment.negative_pct }}%</div>
+                        <div class="stat-label">负向情感</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card text-center">
+                        <div class="stat-number sentiment-neutral">{{ results.sentiment.neutral_pct }}%</div>
+                        <div class="stat-label">中性情感</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="text-center">
+                        <img src="/image/{{ results.sentiment.pie_chart_filename }}"
+                             alt="情感分析饼图" class="img-fluid" style="max-width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="mb-3" style="color: #667eea;">情感比例分布</h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="sentiment-positive">正向情感</span>
+                            <span>{{ results.sentiment.positive }} 条 ({{ results.sentiment.positive_pct }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar progress-bar-positive" role="progressbar"
+                                 style="width: {{ results.sentiment.positive_pct }}%;"
+                                 aria-valuenow="{{ results.sentiment.positive_pct }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ results.sentiment.positive_pct }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="sentiment-negative">负向情感</span>
+                            <span>{{ results.sentiment.negative }} 条 ({{ results.sentiment.negative_pct }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar progress-bar-negative" role="progressbar"
+                                 style="width: {{ results.sentiment.negative_pct }}%;"
+                                 aria-valuenow="{{ results.sentiment.negative_pct }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ results.sentiment.negative_pct }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="sentiment-neutral">中性情感</span>
+                            <span>{{ results.sentiment.neutral }} 条 ({{ results.sentiment.neutral_pct }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar progress-bar-neutral" role="progressbar"
+                                 style="width: {{ results.sentiment.neutral_pct }}%;"
+                                 aria-valuenow="{{ results.sentiment.neutral_pct }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ results.sentiment.neutral_pct }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if results.sentiment.details %}
+            <h5 class="mb-3" style="color: #667eea;">📋 情感分布示例（前50条）</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>评论内容</th>
+                            <th>情感倾向</th>
+                            <th>情感分数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detail in results.sentiment.details %}
+                        <tr>
+                            <td>{{ detail.comment }}</td>
+                            <td>
+                                {% if detail.sentiment == '正向' %}
+                                <span class="sentiment-positive">正向</span>
+                                {% elif detail.sentiment == '负向' %}
+                                <span class="sentiment-negative">负向</span>
+                                {% else %}
+                                <span class="sentiment-neutral">中性</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ detail.score }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <p class="text-muted text-center py-5">暂无情感分析数据</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 text-center">
+    <a href="/dashboard" class="btn btn-gradient btn-lg">
+        🔄 上传新数据重新分析
+    </a>
+</div>
+
+{% endblock %}
