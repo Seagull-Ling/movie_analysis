@@ -44,15 +44,26 @@ def down_data(state_label):
 
 def open_file(MainWindow):
     global movie_name
+    global df
 
     file_name, file_type = QtWidgets.QFileDialog.getOpenFileName(MainWindow, "请导入数据", "流浪地球",
-                                                                 "xlsx文件 (*.xlsx;*.csv;)")  # 设置文件扩展名过滤,
+                                                                 "xlsx文件 (*.xlsx;*.csv;")  # 设置文件扩展名过滤,
     print(file_name)
     # 提取文件名
     if file_name:
         s = re.search(r'([\u4E00-\u9FA5]+).xlsx', file_name)
-        movie_name = s.group(1)
-        print(movie_name)
+        if s:
+            movie_name = s.group(1)
+            print(movie_name)
+            # 直接加载数据
+            try:
+                import pandas as pd
+                df = pd.read_excel(file_name, parse_dates=["time"])
+                print(f"数据加载成功，共{len(df)}条记录")
+            except Exception as e:
+                print(f"数据加载失败: {e}")
+        else:
+            print("文件名解析失败")
 
 
 # 数据清洗
@@ -66,9 +77,17 @@ def pre_data(state_label):
 # 数据分析
 def movie_analysis(wc_view, state_label):
     # 3.各项数据分析
-    df_result = data_analysis(df)
-    # 4.可视化与生成分析结果
-    gen_analy_result(df_result, df, movie_name, wc_view, state_label)
-
-    print("Done")
+    global df
+    if df is None:
+        state_label.setText("请先导入数据或下载数据")
+        print("数据未加载，无法分析")
+        return
+    try:
+        df_result = data_analysis(df)
+        # 4.可视化与生成分析结果
+        gen_analy_result(df_result, df, movie_name, wc_view, state_label)
+        print("Done")
+    except Exception as e:
+        state_label.setText(f"分析失败: {str(e)}")
+        print(f"分析错误: {e}")
 
