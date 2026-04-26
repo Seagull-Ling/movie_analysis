@@ -11,7 +11,7 @@ def prepare_data(movie_id, movie_name):
     headers = {
         'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1'
     }
-    comment_pd = pd.DataFrame()
+    comment_list = []  # 使用列表收集数据，而不是DataFrame.append
     startTime = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time()))
     for i in range(0, 10000, 15):
         print("爬取第{0}页".format(int((i+15)/15)))
@@ -74,11 +74,15 @@ def prepare_data(movie_id, movie_name):
                 else:
                     cmt_dict["content"] = np.nan
 
-                comment_pd = comment_pd.append(cmt_dict, ignore_index=True)
-            print(comment_pd)
+                comment_list.append(cmt_dict)  # 添加到列表
+            print(f"已收集 {len(comment_list)} 条评论")
         else:
             print("No data")
+            # 没有数据时退出循环
+            break
 
+    # 将列表转换为DataFrame
+    comment_pd = pd.DataFrame(comment_list)
     comment_pd.to_excel(str(movie_name)+".xlsx")
     print("爬到所有数据，爬虫结束")
     print("===================数据获取完毕======================")

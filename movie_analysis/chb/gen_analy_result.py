@@ -24,25 +24,25 @@ url_stack = None
 # TAB布局显示
 def tab_view(tabWidget, city_view, gen_view, score_view, scatter_view, stack_view):
     index = tabWidget.currentIndex()
-    if index == 1:
+    if index == 1 and url_city:
         # QPixmap解析图片
         pixmap = QPixmap(url_city)
         # 等比例缩放图片
         scaredPixmap = pixmap.scaled(QSize(500, 500), aspectRatioMode=Qt.KeepAspectRatio)
         city_view.setPixmap(scaredPixmap)
-    if index == 2:
+    if index == 2 and url_gen:
         pixmap = QPixmap(url_gen)
         scaredPixmap = pixmap.scaled(QSize(500, 500), aspectRatioMode=Qt.KeepAspectRatio)
         gen_view.setPixmap(scaredPixmap)
-    if index == 3:
+    if index == 3 and url_score:
         pixmap = QPixmap(url_score)
         scaredPixmap = pixmap.scaled(QSize(500, 500), aspectRatioMode=Qt.KeepAspectRatio)
         score_view.setPixmap(scaredPixmap)
-    if index == 4:
+    if index == 4 and url_scatter:
         pixmap = QPixmap(url_scatter)
         scaredPixmap = pixmap.scaled(QSize(500, 500), aspectRatioMode=Qt.KeepAspectRatio)
         scatter_view.setPixmap(scaredPixmap)
-    if index == 5:
+    if index == 5 and url_stack:
         pixmap = QPixmap(url_stack)
         scaredPixmap = pixmap.scaled(QSize(500, 500), aspectRatioMode=Qt.KeepAspectRatio)
         stack_view.setPixmap(scaredPixmap)
