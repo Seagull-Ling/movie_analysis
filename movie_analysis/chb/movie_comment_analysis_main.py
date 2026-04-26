@@ -46,24 +46,44 @@ def open_file(MainWindow):
     global movie_name
     global df
 
-    file_name, file_type = QtWidgets.QFileDialog.getOpenFileName(MainWindow, "请导入数据", "流浪地球",
-                                                                 "xlsx文件 (*.xlsx;*.csv;")  # 设置文件扩展名过滤,
-    print(file_name)
+    file_name, file_type = QtWidgets.QFileDialog.getOpenFileName(MainWindow, "请导入数据", "",
+                                                                 "Excel文件 (*.xlsx);;CSV文件 (*.csv)")  # 设置文件扩展名过滤
+    print(f"选择的文件: {file_name}")
+    
     # 提取文件名
     if file_name:
-        s = re.search(r'([\u4E00-\u9FA5]+).xlsx', file_name)
-        if s:
-            movie_name = s.group(1)
-            print(movie_name)
-            # 直接加载数据
-            try:
-                import pandas as pd
-                df = pd.read_excel(file_name, parse_dates=["time"])
-                print(f"数据加载成功，共{len(df)}条记录")
-            except Exception as e:
-                print(f"数据加载失败: {e}")
+        # 方法1: 使用os.path.basename提取文件名，然后去掉扩展名
+        import os
+        base_name = os.path.basename(file_name)
+        print(f"文件名: {base_name}")
+        
+        # 去掉扩展名
+        if base_name.endswith('.xlsx'):
+            movie_name = base_name[:-5]  # 去掉.xlsx
+        elif base_name.endswith('.csv'):
+            movie_name = base_name[:-4]  # 去掉.csv
         else:
-            print("文件名解析失败")
+            # 尝试用正则匹配
+            s = re.search(r'([\u4E00-\u9FA5]+)', base_name)
+            if s:
+                movie_name = s.group(1)
+            else:
+                movie_name = base_name.split('.')[0]
+        
+        print(f"设置电影名: {movie_name}")
+        
+        # 直接加载数据
+        try:
+            import pandas as pd
+            df = pd.read_excel(file_name, parse_dates=["time"])
+            print(f"数据加载成功，共{len(df)}条记录")
+            print(f"数据列: {df.columns.tolist()}")
+        except Exception as e:
+            print(f"数据加载失败: {e}")
+            import traceback
+            traceback.print_exc()
+    else:
+        print("未选择文件")
 
 
 # 数据清洗
